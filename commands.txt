@@ -1,0 +1,22 @@
+dvc stage add --force -n preprocess \
+    -d data/raw/data.csv \
+    -d src/preprocess.py \
+    -o data/processed/data.csv \
+    python src/preprocess.py data/raw.csv data/processed.csv
+
+
+dvc stage add --force -n train \
+    -p train.model,train.random_state,train.n_estimators,train.max_depth \
+    -d src/training.py \
+    -d data/raw/data.csv \
+    -o data/models/model.pkl \
+    python src/training.py
+
+
+dvc stage add --force -n evaluate \
+    -d src/evaluate.py \
+    -d data/models/model.pkl \
+    -d data/processed/data.csv \
+    python src/evaluate.py
+
+dvc repro
